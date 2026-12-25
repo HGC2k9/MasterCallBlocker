@@ -3,7 +3,7 @@ import Foundation
 enum AppConstants {
     static let appName = "MasterCallBlocker"
     static let bundleID = "com.chung.mastercallblocker"
-    static let appGroupID = "group.com.chung.mastercallblocker"
+    static let appGroupID = "group.e59a97985d86a0b9.1"
     static let callBlocker1BundleID = "com.chung.mastercallblocker.CallBlocker1"
     static let callBlocker2BundleID = "com.chung.mastercallblocker.CallBlocker2"
     static let smsFilterBundleID = "com.chung.mastercallblocker.SMSFilter"
