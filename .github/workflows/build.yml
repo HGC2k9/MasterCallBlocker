@@ -1,0 +1,55 @@
+name: Build MasterCallBlocker IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build-ipa:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Check Xcode version
+        run: xcodebuild -version
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode Project
+        run: xcodegen generate
+
+      - name: Build Unsigned Release App
+        run: |
+          xcodebuild clean build \
+            -project MasterCallBlocker.xcodeproj \
+            -scheme MasterCallBlocker \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Verify Embedded Extensions
+        run: |
+          APP_PATH="build/Build/Products/Release-iphoneos/MasterCallBlocker.app"
+          ls -la "$APP_PATH"
+          ls -la "$APP_PATH/PlugIns"
+
+      - name: Package Unsigned IPA
+        run: |
+          rm -rf Payload MasterCallBlocker-Unsigned.ipa
+          mkdir -p Payload
+          cp -R "build/Build/Products/Release-iphoneos/MasterCallBlocker.app" Payload/
+          zip -qr MasterCallBlocker-Unsigned.ipa Payload
+          ls -lh MasterCallBlocker-Unsigned.ipa
+
+      - name: Upload IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MasterCallBlocker-Unsigned-IPA
+          path: MasterCallBlocker-Unsigned.ipa
+          retention-days: 30

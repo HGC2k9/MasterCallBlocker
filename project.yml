@@ -1,0 +1,114 @@
+name: MasterCallBlocker
+options:
+  bundleIdPrefix: com.chung
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "16.0"
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_IDENTITY: ""
+    CODE_SIGNING_REQUIRED: NO
+    CODE_SIGNING_ALLOWED: NO
+    ENABLE_BITCODE: NO
+
+targets:
+  MasterCallBlocker:
+    type: application
+    platform: iOS
+    sources:
+      - path: MasterCallBlocker
+        excludes:
+          - Info.plist
+          - MasterCallBlocker.entitlements
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_NAME: MasterCallBlocker
+        PRODUCT_BUNDLE_IDENTIFIER: com.chung.mastercallblocker
+        INFOPLIST_FILE: MasterCallBlocker/Info.plist
+        CODE_SIGN_ENTITLEMENTS: MasterCallBlocker/MasterCallBlocker.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        LD_RUNPATH_SEARCH_PATHS:
+          - "$(inherited)"
+          - "@executable_path/Frameworks"
+    dependencies:
+      - target: CallBlocker1Extension
+        embed: true
+      - target: CallBlocker2Extension
+        embed: true
+      - target: SMSFilterExtension
+        embed: true
+
+  CallBlocker1Extension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: CallBlocker1Extension
+        excludes:
+          - Info.plist
+          - CallBlocker1Extension.entitlements
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_NAME: CallBlocker1Extension
+        PRODUCT_BUNDLE_IDENTIFIER: com.chung.mastercallblocker.CallBlocker1
+        INFOPLIST_FILE: CallBlocker1Extension/Info.plist
+        CODE_SIGN_ENTITLEMENTS: CallBlocker1Extension/CallBlocker1Extension.entitlements
+        SKIP_INSTALL: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
+        LD_RUNPATH_SEARCH_PATHS:
+          - "$(inherited)"
+          - "@executable_path/Frameworks"
+          - "@executable_path/../../Frameworks"
+
+  CallBlocker2Extension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: CallBlocker2Extension
+        excludes:
+          - Info.plist
+          - CallBlocker2Extension.entitlements
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_NAME: CallBlocker2Extension
+        PRODUCT_BUNDLE_IDENTIFIER: com.chung.mastercallblocker.CallBlocker2
+        INFOPLIST_FILE: CallBlocker2Extension/Info.plist
+        CODE_SIGN_ENTITLEMENTS: CallBlocker2Extension/CallBlocker2Extension.entitlements
+        SKIP_INSTALL: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
+        LD_RUNPATH_SEARCH_PATHS:
+          - "$(inherited)"
+          - "@executable_path/Frameworks"
+          - "@executable_path/../../Frameworks"
+
+  SMSFilterExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: SMSFilterExtension
+        excludes:
+          - Info.plist
+          - SMSFilterExtension.entitlements
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_NAME: SMSFilterExtension
+        PRODUCT_BUNDLE_IDENTIFIER: com.chung.mastercallblocker.SMSFilter
+        INFOPLIST_FILE: SMSFilterExtension/Info.plist
+        CODE_SIGN_ENTITLEMENTS: SMSFilterExtension/SMSFilterExtension.entitlements
+        SKIP_INSTALL: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
+        LD_RUNPATH_SEARCH_PATHS:
+          - "$(inherited)"
+          - "@executable_path/Frameworks"
+          - "@executable_path/../../Frameworks"
